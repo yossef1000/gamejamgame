@@ -82,7 +82,7 @@ var combo_time: float = 0.0
 @export var max_combo_time: float = 4.0  # Seconds before combo expires after a gold hit
 @export var combo_step: float = 0.2      # Multiplier bonus added per combo stack
 @export var max_combo_mult: float = 2.5  # Hard cap on combo score multiplier
-# test gittydot push
+
 func _ready() -> void:
 	retry.visible = false
 	combo_bar.max_value = max_combo_time
