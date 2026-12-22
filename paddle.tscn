@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cy5pp3u1ga4cf"]
+
+[ext_resource type="Script" uid="uid://715x6jjej7po" path="res://paddle.gd" id="1_0sbc1"]
+
+[node name="paddle" type="Node2D" unique_id=399846830]
+script = ExtResource("1_0sbc1")
+
+[node name="background" type="ColorRect" parent="." unique_id=2018487753]
+offset_right = 360.0
+offset_bottom = 640.0
+
+[node name="paddle" type="ColorRect" parent="." unique_id=1582752855]
+offset_left = 32.0
+offset_top = 584.0
+offset_right = 112.0
+offset_bottom = 598.0
+color = Color(0.125, 0.06792624, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ball" type="ColorRect" parent="." unique_id=360345936]
+offset_left = 184.0
+offset_top = 152.0
+offset_right = 200.0
+offset_bottom = 168.0
+color = Color(0.0546875, 0.04024201, 0, 1)
+
+[node name="gold_pickup" type="ColorRect" parent="." unique_id=1941367477]
+offset_left = 184.0
+offset_top = 152.0
+offset_right = 216.0
+offset_bottom = 184.0
+color = Color(1, 0.7882353, 0, 1)
+
+[node name="shield" type="ColorRect" parent="." unique_id=1716672717]
+offset_top = 592.0
+offset_right = 360.0
+offset_bottom = 640.0
+color = Color(0.12156863, 0.043137256, 1, 0.39607844)

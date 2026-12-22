@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://c61t7oy2gauwf"]
+
+[ext_resource type="Script" uid="uid://o4swg0a4b6sd" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c4no3ndxcwa84" path="res://node_2d.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cy5pp3u1ga4cf" path="res://paddle.tscn" id="3_h2yge"]
+
+[sub_resource type="Gradient" id="Gradient_kdubu"]
+colors = PackedColorArray(1, 1, 1, 1, 0.120186254, 0.93359375, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2yge"]
+gradient = SubResource("Gradient_kdubu")
+width = 360
+height = 32
+fill_from = Vector2(1, 0)
+
+[node name="main" type="Node2D" unique_id=736278523]
+script = ExtResource("1_0xm2m")
+max_drain = 12.0
+
+[node name="presscontainer" type="SubViewportContainer" parent="." unique_id=110132718]
+offset_right = 360.0
+offset_bottom = 640.0
+stretch = true
+
+[node name="pressviewport" type="SubViewport" parent="presscontainer" unique_id=1262584733]
+handle_input_locally = false
+size = Vector2i(360, 640)
+render_target_update_mode = 4
+
+[node name="hydraulic press" parent="presscontainer/pressviewport" unique_id=962077138 instance=ExtResource("2_h2yge")]
+
+[node name="paddlecontainer" type="SubViewportContainer" parent="." unique_id=609106118]
+offset_left = 408.0
+offset_right = 768.0
+offset_bottom = 640.0
+stretch = true
+
+[node name="paddleviewport" type="SubViewport" parent="paddlecontainer" unique_id=808449776]
+handle_input_locally = false
+size = Vector2i(360, 640)
+render_target_update_mode = 4
+
+[node name="paddle" parent="paddlecontainer/paddleviewport" unique_id=399846830 instance=ExtResource("3_h2yge")]
+
+[node name="label" type="Label" parent="." unique_id=205536723]
+offset_left = 104.0
+offset_top = 24.0
+offset_right = 272.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+
+[node name="label2" type="Label" parent="." unique_id=769393242]
+offset_left = 496.0
+offset_right = 664.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+
+[node name="points" type="Label" parent="." unique_id=755752078]
+offset_left = 776.0
+offset_top = 88.0
+offset_right = 848.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+
+[node name="RetentionBAr" type="ProgressBar" parent="." unique_id=161669338]
+offset_left = 40.0
+offset_top = 672.0
+offset_right = 1224.0
+offset_bottom = 699.0
+value = 100.0
+
+[node name="timer" type="Label" parent="." unique_id=1919710532]
+offset_left = 800.0
+offset_top = 24.0
+offset_right = 840.0
+offset_bottom = 47.0
+
+[node name="quotaL" type="Label" parent="." unique_id=819769326]
+offset_left = 792.0
+offset_top = 248.0
+offset_right = 832.0
+offset_bottom = 271.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="shop" type="Control" parent="." unique_id=1494915422]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="slot1" type="Button" parent="shop" unique_id=1146203152]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 272.0
+offset_right = 288.0
+offset_bottom = 376.0
+text = "slot1"
+
+[node name="slot2" type="Button" parent="shop" unique_id=1965070918]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 272.0
+offset_right = 440.0
+offset_bottom = 376.0
+text = "slot2"
+
+[node name="slot3" type="Button" parent="shop" unique_id=1365052427]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 272.0
+offset_right = 584.0
+offset_bottom = 376.0
+text = "slot3"
+
+[node name="next day" type="Button" parent="shop" unique_id=2016409187]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 440.0
+offset_right = 703.0
+offset_bottom = 471.0
+text = "next day "
+
+[node name="memo" type="Label" parent="shop" unique_id=1256349112]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 0
+offset_left = 776.0
+offset_top = 504.0
+offset_right = 1176.0
+offset_bottom = 527.0
+autowrap_mode = 2
+
+[node name="retry" type="Button" parent="." unique_id=1982474750]
+offset_left = 616.0
+offset_top = 232.0
+offset_right = 744.0
+offset_bottom = 272.0
+text = "retry"
+
+[node name="combo_bar" type="TextureProgressBar" parent="." unique_id=1847673523]
+offset_left = 208.0
+offset_top = 96.0
+offset_right = 568.0
+offset_bottom = 128.0
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_progress = SubResource("GradientTexture2D_h2yge")
+tint_progress = Color(1, 0.9288143, 0, 1)
+
+[node name="combo_label" type="Label" parent="." unique_id=58796359]
+offset_left = 368.0
+offset_top = 96.0
+offset_right = 408.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+
+[node name="shield" type="ColorRect" parent="." unique_id=1803782111]
+visible = false
+offset_left = 408.0
+offset_top = 592.0
+offset_right = 768.0
+offset_bottom = 640.0
+color = Color(0.12156863, 0.043137256, 1, 0.39607844)
+
+[node name="year" type="Label" parent="." unique_id=1919067075]
+offset_left = 792.0
+offset_top = 424.0
+offset_right = 832.0
+offset_bottom = 447.0
+
+[connection signal="press_finished" from="presscontainer/pressviewport/hydraulic press" to="." method="_on_hydraulic_press_press_finished"]
+[connection signal="press_started" from="presscontainer/pressviewport/hydraulic press" to="." method="_on_hydraulic_press_press_started"]
+[connection signal="gold" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_gold"]
+[connection signal="paddle_hit" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_paddle_hit"]
+[connection signal="paddle_miss" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_paddle_miss"]
+[connection signal="pressed" from="shop/slot1" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="shop/slot2" to="." method="_on_slot_2_pressed"]
+[connection signal="pressed" from="shop/slot3" to="." method="_on_slot_3_pressed"]
+[connection signal="pressed" from="shop/next day" to="." method="_on_next_day_pressed"]
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
