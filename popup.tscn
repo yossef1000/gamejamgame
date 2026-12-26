@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b1b3uvohkvapl"]
+
+[ext_resource type="Script" uid="uid://bdhgq53ocd3vf" path="res://popup.gd" id="1_0fd7b"]
+[ext_resource type="Theme" uid="uid://dc1e2osuv4tpg" path="res://win98.tres" id="1_6nc67"]
+[ext_resource type="Texture2D" uid="uid://32gqj21mj7ar" path="res://orange.png" id="2_2eskn"]
+[ext_resource type="Texture2D" uid="uid://b78q5loma3m6i" path="res://x_button.png" id="3_nhr6j"]
+[ext_resource type="Texture2D" uid="uid://c6kp3dmtohk3s" path="res://x_button_pressed.png" id="4_7bjr0"]
+[ext_resource type="Texture2D" uid="uid://dfo1p4fbaj2qh" path="res://x_button_hover.png" id="5_ixmdw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_72lys"]
+texture = ExtResource("3_nhr6j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67p4h"]
+texture = ExtResource("4_7bjr0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fhxns"]
+texture = ExtResource("5_ixmdw")
+
+[node name="popup" type="Control" unique_id=1516729758]
+visibility_layer = 512
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_6nc67")
+script = ExtResource("1_0fd7b")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2133877710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 79.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=739987768]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=673309498]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="title" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1535662020]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "ad here !"
+
+[node name="xbutton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2100271415]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_72lys")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_67p4h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fhxns")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=781912566]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_2eskn")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="gui_input" from="PanelContainer" to="." method="_on_panel_container_gui_input"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/xbutton" to="." method="_on_xbutton_pressed"]

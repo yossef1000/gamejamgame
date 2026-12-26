@@ -3,6 +3,45 @@
 [ext_resource type="Script" uid="uid://o4swg0a4b6sd" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c4no3ndxcwa84" path="res://node_2d.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cy5pp3u1ga4cf" path="res://paddle.tscn" id="3_h2yge"]
+[ext_resource type="Theme" uid="uid://dc1e2osuv4tpg" path="res://win98.tres" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(300, 0)
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.9899329)
+colors = PackedColorArray(0.05490196, 0.5529412, 0.9882353, 1, 0, 0, 0.5019608, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_272bh"]
+gradient = SubResource("Gradient_1bvp3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lquwl"]
+texture = SubResource("GradientTexture1D_272bh")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+shadow_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 
 [sub_resource type="Gradient" id="Gradient_kdubu"]
 colors = PackedColorArray(1, 1, 1, 1, 0.120186254, 0.93359375, 0, 1)
@@ -13,13 +52,30 @@ width = 360
 height = 32
 fill_from = Vector2(1, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0, 0, 0.5019608, 1)
+
 [node name="main" type="Node2D" unique_id=736278523]
 script = ExtResource("1_0xm2m")
 max_drain = 12.0
 
 [node name="presscontainer" type="SubViewportContainer" parent="." unique_id=110132718]
-offset_right = 360.0
-offset_bottom = 640.0
+offset_left = 464.0
+offset_top = 8.0
+offset_right = 824.0
+offset_bottom = 648.0
 stretch = true
 
 [node name="pressviewport" type="SubViewport" parent="presscontainer" unique_id=1262584733]
@@ -30,9 +86,10 @@ render_target_update_mode = 4
 [node name="hydraulic press" parent="presscontainer/pressviewport" unique_id=962077138 instance=ExtResource("2_h2yge")]
 
 [node name="paddlecontainer" type="SubViewportContainer" parent="." unique_id=609106118]
-offset_left = 408.0
-offset_right = 768.0
-offset_bottom = 640.0
+offset_left = 840.0
+offset_top = 8.0
+offset_right = 1200.0
+offset_bottom = 648.0
 stretch = true
 
 [node name="paddleviewport" type="SubViewport" parent="paddlecontainer" unique_id=808449776]
@@ -42,126 +99,16 @@ render_target_update_mode = 4
 
 [node name="paddle" parent="paddlecontainer/paddleviewport" unique_id=399846830 instance=ExtResource("3_h2yge")]
 
-[node name="label" type="Label" parent="." unique_id=205536723]
-offset_left = 104.0
-offset_top = 24.0
-offset_right = 272.0
-offset_bottom = 128.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 50
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=777640830]
+layer = -1
 
-[node name="label2" type="Label" parent="." unique_id=769393242]
-offset_left = 496.0
-offset_right = 664.0
-offset_bottom = 104.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 50
-
-[node name="points" type="Label" parent="." unique_id=755752078]
-offset_left = 776.0
-offset_top = 88.0
-offset_right = 848.0
-offset_bottom = 133.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 32
-
-[node name="RetentionBAr" type="ProgressBar" parent="." unique_id=161669338]
-offset_left = 40.0
-offset_top = 672.0
-offset_right = 1224.0
-offset_bottom = 699.0
-value = 100.0
-
-[node name="timer" type="Label" parent="." unique_id=1919710532]
-offset_left = 800.0
-offset_top = 24.0
-offset_right = 840.0
-offset_bottom = 47.0
-
-[node name="quotaL" type="Label" parent="." unique_id=819769326]
-offset_left = 792.0
-offset_top = 248.0
-offset_right = 832.0
-offset_bottom = 271.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-
-[node name="shop" type="Control" parent="." unique_id=1494915422]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="slot1" type="Button" parent="shop" unique_id=1146203152]
-layout_mode = 0
-offset_left = 176.0
-offset_top = 272.0
-offset_right = 288.0
-offset_bottom = 376.0
-text = "slot1"
-
-[node name="slot2" type="Button" parent="shop" unique_id=1965070918]
-layout_mode = 0
-offset_left = 328.0
-offset_top = 272.0
-offset_right = 440.0
-offset_bottom = 376.0
-text = "slot2"
-
-[node name="slot3" type="Button" parent="shop" unique_id=1365052427]
-layout_mode = 0
-offset_left = 472.0
-offset_top = 272.0
-offset_right = 584.0
-offset_bottom = 376.0
-text = "slot3"
-
-[node name="next day" type="Button" parent="shop" unique_id=2016409187]
-layout_mode = 0
-offset_left = 624.0
-offset_top = 440.0
-offset_right = 703.0
-offset_bottom = 471.0
-text = "next day "
-
-[node name="memo" type="Label" parent="shop" unique_id=1256349112]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 0
-offset_left = 776.0
-offset_top = 504.0
-offset_right = 1176.0
-offset_bottom = 527.0
-autowrap_mode = 2
-
-[node name="retry" type="Button" parent="." unique_id=1982474750]
-offset_left = 616.0
-offset_top = 232.0
-offset_right = 744.0
-offset_bottom = 272.0
-text = "retry"
-
-[node name="combo_bar" type="TextureProgressBar" parent="." unique_id=1847673523]
-offset_left = 208.0
-offset_top = 96.0
-offset_right = 568.0
-offset_bottom = 128.0
-max_value = 3.0
-step = 0.01
-value = 3.0
-texture_progress = SubResource("GradientTexture2D_h2yge")
-tint_progress = Color(1, 0.9288143, 0, 1)
-
-[node name="combo_label" type="Label" parent="." unique_id=58796359]
-offset_left = 368.0
-offset_top = 96.0
-offset_right = 408.0
-offset_bottom = 119.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 32
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1631675451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.5019608, 0.5019608, 1)
 
 [node name="shield" type="ColorRect" parent="." unique_id=1803782111]
 visible = false
@@ -171,19 +118,224 @@ offset_right = 768.0
 offset_bottom = 640.0
 color = Color(0.12156863, 0.043137256, 1, 0.39607844)
 
-[node name="year" type="Label" parent="." unique_id=1919067075]
-offset_left = 792.0
-offset_top = 424.0
-offset_right = 832.0
-offset_bottom = 447.0
+[node name="popuplayer" type="CanvasLayer" parent="." unique_id=1326522273]
+
+[node name="hud" type="CanvasLayer" parent="." unique_id=1927976651]
+
+[node name="lefhud" type="Control" parent="hud" unique_id=1067461247]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="lefthud" type="PanelContainer" parent="hud/lefhud" unique_id=951505362]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 444.0
+grow_vertical = 2
+theme = ExtResource("4_1bvp3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
+
+[node name="MarginContainer" type="MarginContainer" parent="hud/lefhud/lefthud" unique_id=908713777]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="hud/lefhud/lefthud/MarginContainer" unique_id=478664862]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="titlebar" type="PanelContainer" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1279509139]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_lquwl")
+
+[node name="Label" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer/titlebar" unique_id=1781875409]
+layout_mode = 2
+text = "SLOPCORP_SYS.EXE"
+
+[node name="year" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1919067075]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="timer" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1919710532]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="points" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=755752078]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+
+[node name="quotaL" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=819769326]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="HSeparator" type="HSeparator" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1805875409]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1563546213]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
+
+[node name="memo" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer/PanelContainer" unique_id=1256349112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+autowrap_mode = 2
+
+[node name="combo_label" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=58796359]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+
+[node name="PanelContainer2" type="PanelContainer" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1084858754]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5vw27")
+
+[node name="combo_bar" type="TextureProgressBar" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer/PanelContainer2" unique_id=1847673523]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 3.0
+step = 0.01
+value = 3.0
+texture_progress = SubResource("GradientTexture2D_h2yge")
+tint_progress = Color(1, 0.9288143, 0, 1)
+
+[node name="label" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=205536723]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+
+[node name="label2" type="Label" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=769393242]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+
+[node name="retry" type="Button" parent="hud/lefhud/lefthud/MarginContainer/VBoxContainer" unique_id=1982474750]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_1bvp3")
+text = "retry"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=401543230]
+
+[node name="RetentionBAr" type="ProgressBar" parent="CanvasLayer2" unique_id=161669338]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 672.0
+offset_right = 1224.0
+offset_bottom = 699.0
+theme = ExtResource("4_1bvp3")
+theme_override_styles/background = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
+value = 100.0
+
+[node name="shoplayer" type="CanvasLayer" parent="." unique_id=798229786]
+
+[node name="shop" type="Control" parent="shoplayer" unique_id=1494915422]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_1bvp3")
+
+[node name="PanelContainer" type="PanelContainer" parent="shoplayer/shop" unique_id=2142426518]
+custom_minimum_size = Vector2(420, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -100.0
+offset_right = 210.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="shoplayer/shop/PanelContainer" unique_id=2011026570]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="shop_label" type="Label" parent="shoplayer/shop/PanelContainer/VBoxContainer" unique_id=1520545393]
+layout_mode = 2
+text = "SLOPCORP_SHOP.EXE - UPGRADES"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="shoplayer/shop/PanelContainer/VBoxContainer" unique_id=1439129502]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer" unique_id=315431658]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=550863103]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="slot1" type="Button" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1146203152]
+unique_name_in_owner = true
+layout_mode = 2
+text = "slot1"
+
+[node name="slot2" type="Button" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1965070918]
+unique_name_in_owner = true
+layout_mode = 2
+text = "slot2"
+
+[node name="slot3" type="Button" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1365052427]
+unique_name_in_owner = true
+layout_mode = 2
+text = "slot3"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2006660283]
+layout_mode = 2
+alignment = 2
+
+[node name="next day" type="Button" parent="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2016409187]
+layout_mode = 2
+text = "next day "
 
 [connection signal="press_finished" from="presscontainer/pressviewport/hydraulic press" to="." method="_on_hydraulic_press_press_finished"]
 [connection signal="press_started" from="presscontainer/pressviewport/hydraulic press" to="." method="_on_hydraulic_press_press_started"]
 [connection signal="gold" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_gold"]
 [connection signal="paddle_hit" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_paddle_hit"]
 [connection signal="paddle_miss" from="paddlecontainer/paddleviewport/paddle" to="." method="_on_paddle_paddle_miss"]
-[connection signal="pressed" from="shop/slot1" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="shop/slot2" to="." method="_on_slot_2_pressed"]
-[connection signal="pressed" from="shop/slot3" to="." method="_on_slot_3_pressed"]
-[connection signal="pressed" from="shop/next day" to="." method="_on_next_day_pressed"]
-[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="hud/lefhud/lefthud/MarginContainer/VBoxContainer/retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/slot1" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/slot2" to="." method="_on_slot_2_pressed"]
+[connection signal="pressed" from="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/slot3" to="." method="_on_slot_3_pressed"]
+[connection signal="pressed" from="shoplayer/shop/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/next day" to="." method="_on_next_day_pressed"]

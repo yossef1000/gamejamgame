@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cy5pp3u1ga4cf"]
 
 [ext_resource type="Script" uid="uid://715x6jjej7po" path="res://paddle.gd" id="1_0sbc1"]
+[ext_resource type="Texture2D" uid="uid://djpw6mq336p2g" path="res://paddle_bg.png" id="2_tbytw"]
+[ext_resource type="Texture2D" uid="uid://bxhsbofadcbkp" path="res://paddle1.png" id="3_r112f"]
+[ext_resource type="Texture2D" uid="uid://mahkcoufutge" path="res://bomb.png" id="4_2bcmx"]
+[ext_resource type="Texture2D" uid="uid://dbmu0bqh0gbrr" path="res://astroid.png" id="5_3v6fg"]
 
 [node name="paddle" type="Node2D" unique_id=399846830]
 script = ExtResource("1_0sbc1")
@@ -9,29 +13,59 @@ script = ExtResource("1_0sbc1")
 offset_right = 360.0
 offset_bottom = 640.0
 
+[node name="Sprite2D" type="Sprite2D" parent="background" unique_id=1643151493]
+texture = ExtResource("2_tbytw")
+centered = false
+
 [node name="paddle" type="ColorRect" parent="." unique_id=1582752855]
 offset_left = 32.0
 offset_top = 584.0
 offset_right = 112.0
 offset_bottom = 598.0
-color = Color(0.125, 0.06792624, 0, 1)
+color = Color(0.1254902, 0.06666667, 0, 0)
 metadata/_edit_use_anchors_ = true
+
+[node name="CatchBar" type="ColorRect" parent="paddle" unique_id=1643456136]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+color = Color(0.3019608, 0.9607843, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="paddle" unique_id=1772763761]
+texture_filter = 1
+position = Vector2(40, 23.999998)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_r112f")
 
 [node name="ball" type="ColorRect" parent="." unique_id=360345936]
 offset_left = 184.0
 offset_top = 152.0
 offset_right = 200.0
 offset_bottom = 168.0
-color = Color(0.0546875, 0.04024201, 0, 1)
+color = Color(0.05490196, 0.039215688, 0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ball" unique_id=1410585681]
+texture_filter = 1
+position = Vector2(8, 8)
+texture = ExtResource("4_2bcmx")
 
 [node name="gold_pickup" type="ColorRect" parent="." unique_id=1941367477]
 offset_left = 184.0
 offset_top = 152.0
 offset_right = 216.0
 offset_bottom = 184.0
-color = Color(1, 0.7882353, 0, 1)
+color = Color(1, 0.7882353, 0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="gold_pickup" unique_id=1880071248]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_3v6fg")
+centered = false
 
 [node name="shield" type="ColorRect" parent="." unique_id=1716672717]
+visible = false
 offset_top = 592.0
 offset_right = 360.0
 offset_bottom = 640.0

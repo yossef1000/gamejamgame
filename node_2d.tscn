@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://ddy7hea7y82wm" path="res://piece-of-berlin-wall.png" id="4_0hol4"]
 [ext_resource type="Texture2D" uid="uid://b2u8nf06lrl4r" path="res://skull2.png" id="4_q6r6c"]
 [ext_resource type="Texture2D" uid="uid://32gqj21mj7ar" path="res://orange.png" id="5_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://cfdmafubawpqo" path="res://crush_bg.png" id="6_kdubu"]
+[ext_resource type="Texture2D" uid="uid://nrxwx6xblvy5" path="res://crusher2.png" id="7_d21ai"]
+[ext_resource type="Texture2D" uid="uid://b2c7ub8daaf20" path="res://crusher_base.png" id="8_rj586"]
+[ext_resource type="Texture2D" uid="uid://dgg0ugg7l1uo4" path="res://beam.png" id="9_4d7sh"]
 
 [sub_resource type="Curve" id="Curve_12kap"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55921054, 0.23275858), -1.1465521, -1.1465521, 0, 0, Vector2(1, 0), -0.48275945, 0.0, 0, 0]
@@ -19,13 +23,32 @@ clip_children = 2
 offset_right = 360.0
 offset_bottom = 640.0
 
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect" unique_id=262407882]
+texture_filter = 1
+scale = Vector2(10, 10)
+texture = ExtResource("6_kdubu")
+centered = false
+
 [node name="piston" type="Node2D" parent="." unique_id=1238032408]
 position = Vector2(120, 136)
 
 [node name="ColorRect" type="ColorRect" parent="piston" unique_id=1955657563]
 offset_right = 127.0
 offset_bottom = 200.0
-color = Color(0.0546875, 0.03347063, 0.009399414, 1)
+color = Color(0, 0, 0, 0)
+
+[node name="Sprite2D3" type="Sprite2D" parent="piston/ColorRect" unique_id=833044577]
+texture_filter = 1
+position = Vector2(64, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("9_4d7sh")
+
+[node name="crusherpng" type="Sprite2D" parent="piston/ColorRect" unique_id=1811798205]
+texture_filter = 1
+position = Vector2(0, 72)
+scale = Vector2(2, 2)
+texture = ExtResource("7_d21ai")
+centered = false
 
 [node name="bottom" type="Marker2D" parent="piston" unique_id=982823046]
 position = Vector2(64, 200)
@@ -45,8 +68,15 @@ offset_top = -8.0
 offset_right = 208.0
 offset_bottom = 72.0
 pivot_offset = Vector2(104, 75)
-color = Color(0, 0.05517721, 1, 1)
+color = Color(0, 0.05490196, 1, 0)
 metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="table/ColorRect" unique_id=1828553007]
+texture_filter = 1
+position = Vector2(8, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("8_rj586")
+centered = false
 
 [node name="surface" type="Marker2D" parent="table" unique_id=1262196521]
 position = Vector2(104, -8)
@@ -112,3 +142,15 @@ offset_top = 608.0
 offset_right = 184.0
 offset_bottom = 616.0
 color = Color(0.91015625, 0.88521785, 0.8489886, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=421166814]
+texture_filter = 1
+position = Vector2(184, 184)
+scale = Vector2(2, 2)
+texture = ExtResource("9_4d7sh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=99336705]
+texture_filter = 1
+position = Vector2(184, 64)
+scale = Vector2(2, 2)
+texture = ExtResource("9_4d7sh")

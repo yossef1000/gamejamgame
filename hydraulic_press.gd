@@ -112,6 +112,7 @@ func _process(delta: float) -> void:
 			shake_strength = 10.0 if last_result == "gold" else 5.0
 			if last_result == "gold":
 				hitstop_timer = 0.08
+				spawn_perfect_text(smashburst.global_position)
 			press_finished.emit()
 			reset_timer = 0.6
 			current_state = state.RESSETING
@@ -144,7 +145,41 @@ func _process(delta: float) -> void:
 			marker.position.x = 0.0
 			current_state = state.AIMING
 			spawn_random_object()
+func spawn_perfect_text(world_pos: Vector2) -> void:
+	var lbl := Label.new()
+	lbl.text = "PERFECT!"
+	lbl.add_theme_font_size_override("font_size", 28)
+	lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+	lbl.add_theme_constant_override("outline_size", 6)
+	lbl.position = world_pos + Vector2(-60, -30)
+	lbl.z_index = 20
+	add_child(lbl)
 
+	# Rotate from the center of the text
+	lbl.pivot_offset = Vector2(60, 16)
+	lbl.rotation_degrees = randf_range(-28.0, 28.0)
+
+	# Drift in a random upward arc
+	var drift := Vector2(randf_range(-45.0, 45.0), randf_range(-75.0, -50.0))
+
+	# Scale pop + float + fade out
+	var tw := create_tween().set_parallel(true)
+	lbl.scale = Vector2(0.5, 0.5)
+	tw.tween_property(lbl, "scale", Vector2(1.2, 1.2), 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(lbl, "position", lbl.position + drift, 0.75).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(lbl, "modulate:a", 0.0, 0.55).set_delay(0.25)
+
+	# Rainbow color cycle
+	var hue_tw := create_tween()
+	var start_hue := randf()
+	hue_tw.tween_method(
+		func(t: float) -> void:
+			if is_instance_valid(lbl):
+				lbl.add_theme_color_override("font_color", Color.from_hsv(fmod(start_hue + t * 2.0, 1.0), 0.9, 1.0)),
+		0.0, 1.0, 0.8
+	)
+
+	tw.chain().tween_callback(lbl.queue_free)
 func _input(event: InputEvent) -> void:
 	if current_state == state.AIMING:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:

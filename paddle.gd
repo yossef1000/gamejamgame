@@ -7,6 +7,8 @@ extends Node2D
 @onready var gold_pickup: ColorRect = $gold_pickup
 @onready var shield: ColorRect = $shield
 
+@onready var ship: Sprite2D = $paddle/Sprite2D
+@onready var catch_bar: ColorRect = $paddle/CatchBar
 # Signals emitted to main.gd
 signal paddle_hit()
 signal paddle_miss()
@@ -19,9 +21,11 @@ var ball_vel := Vector2([180, -180].pick_random(), randf_range(-200, -220))
 var shield_active: bool = false
 var gold_pickups: Array[ColorRect] = []
 
+
 func _ready() -> void:
 	gold_pickups.append(gold_pickup)
 	move_gold_pickup(gold_pickup)
+	update_paddle_visuals()
 
 func set_gold_count(count: int) -> void:
 	while gold_pickups.size() < count:
@@ -39,6 +43,7 @@ func set_shield_active(active: bool) -> void:
 # Resizes the paddle width from shop upgrades
 func set_paddle_width(new_width: float) -> void:
 	paddle.size.x = new_width
+	update_paddle_visuals()
 
 func _process(delta: float) -> void:
 	# Move ball and bounce off left, right, and top walls of the background playfield
@@ -94,6 +99,16 @@ func _process(delta: float) -> void:
 		background.position.x,
 		background.position.x + background.size.x - paddle.size.x
 	)
+
+
+# Resizes the paddle width from shop upgrades
+
+
+func update_paddle_visuals() -> void:
+	
+	ship.position.x = paddle.size.x / 2.0
+	catch_bar.size.x = paddle.size.x
+	catch_bar.position = Vector2(0, 0)
 
 # Places the gold target randomly in the upper 60% of the playfield
 func move_gold_pickup(target: ColorRect) -> void:
